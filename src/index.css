@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-surface-600;
+  }
+
+  html {
+    @apply antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  body {
+    @apply bg-surface-900 text-cream-100 font-body;
+    background-image:
+      radial-gradient(ellipse at top, rgba(232, 168, 83, 0.03) 0%, transparent 50%),
+      radial-gradient(ellipse at bottom right, rgba(232, 168, 83, 0.02) 0%, transparent 40%);
+    min-height: 100vh;
+  }
+
+  ::selection {
+    @apply bg-accent/30 text-cream-50;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-surface-800;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-surface-600 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-surface-500;
+  }
+}
+
+@layer components {
+  .text-gradient {
+    @apply bg-gradient-to-r from-cream-100 via-accent to-cream-200 bg-clip-text text-transparent;
+  }
+
+  .glow {
+    box-shadow:
+      0 0 20px rgba(232, 168, 83, 0.15),
+      0 0 40px rgba(232, 168, 83, 0.1),
+      0 0 60px rgba(232, 168, 83, 0.05);
+  }
+
+  .glow-accent {
+    box-shadow:
+      0 0 30px rgba(232, 168, 83, 0.3),
+      0 0 60px rgba(232, 168, 83, 0.2);
+  }
+
+  .card {
+    @apply bg-surface-800/50 backdrop-blur-sm border border-surface-600/50 rounded-2xl;
+  }
+
+  .card-elevated {
+    @apply bg-surface-800/80 backdrop-blur-md border border-surface-500/30 rounded-2xl shadow-2xl;
+  }
+
+  .input-base {
+    @apply w-full px-4 py-3 bg-surface-800 border border-surface-600 rounded-xl
+           text-cream-100 placeholder:text-cream-400/40
+           focus:outline-none focus:border-accent/50 focus:ring-2 focus:ring-accent/20
+           transition-all duration-200;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3
+           font-medium rounded-xl transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-surface-900
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent text-surface-900 hover:bg-accent-light
+           focus:ring-accent active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply btn bg-surface-700 text-cream-100 border border-surface-500
+           hover:bg-surface-600 hover:border-surface-500
+           focus:ring-cream-300/30;
+  }
+
+  .btn-ghost {
+    @apply btn text-cream-300 hover:text-cream-100 hover:bg-surface-700/50;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium;
+  }
+
+  .badge-accent {
+    @apply badge bg-accent/20 text-accent border border-accent/30;
+  }
+
+  .badge-neutral {
+    @apply badge bg-surface-700 text-cream-300 border border-surface-600;
+  }
+
+  .noise-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.015;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    z-index: 9999;
+  }
+}
+
+@layer utilities {
+  .animate-delay-100 {
+    animation-delay: 100ms;
+  }
+  .animate-delay-200 {
+    animation-delay: 200ms;
+  }
+  .animate-delay-300 {
+    animation-delay: 300ms;
+  }
+  .animate-delay-400 {
+    animation-delay: 400ms;
+  }
+  .animate-delay-500 {
+    animation-delay: 500ms;
+  }
+}
